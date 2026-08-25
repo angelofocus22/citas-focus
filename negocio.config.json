@@ -13,29 +13,28 @@
     "modo": "oscuro"
   },
   "oferta": {
-    "nombre": "Cita In Focus",
-    "duracionMinutos": 30,
+    "nombre": "Clase In Focus",
+    "duracionMinutos": 70,
     "precioTexto": "Sin costo",
     "incluye": [
-      "Resuelves tus dudas sobre el SUPERPACK en video, en vivo",
-      "Revisamos juntos la calidad de los diseños y las plantillas",
-      "Te enseño a instalar los programas y a usar las herramientas",
+      "Ves en vivo, producto por producto, todo lo que trae el SUPERPACK",
+      "Resuelvo tus dudas de diseños, plantillas, programas y reglas de cuello",
       "Conoces las ofertas especiales por tiempo limitado del SUPERPACK",
       "Te llevas de regalo un mini paquete de diseños, un programa de edición listo para usar, una herramienta de pago gratis y las reglas de cuello"
     ]
   },
   "landing": {
     "titular": "Sal de la duda del SUPERPACK y llévate diseños gratis",
-    "subtitular": "30 minutos por Google Meet: revisamos los diseños, te enseño a usarlos y te llevas un mini paquete de regalo, decidas lo que decidas.",
-    "ctaTexto": "Aparto mi cita gratis",
-    "urgencia": "Solo abro 6 espacios a la semana, con regalo incluido.",
+    "subtitular": "70 minutos por Google Meet: te muestro el SUPERPACK producto por producto, resuelvo tus dudas en vivo y te llevas un mini paquete de regalo, decidas lo que decidas.",
+    "ctaTexto": "Aparto mi lugar gratis",
+    "urgencia": "Solo abro 10 lugares por clase, una vez al día.",
     "dolores": [
       { "titulo": "Ves el precio y te quedan más dudas que antes", "texto": "Preguntas cuánto cuesta y nadie te explica qué te llevas de verdad." },
       { "titulo": "No sabes si el contenido sí te va a servir", "texto": "Preguntas qué trae el paquete y la respuesta no te termina de convencer." },
       { "titulo": "Le das vueltas y vueltas y no te decides", "texto": "Dices que lo vas a pensar, pasan los días y sigues en las mismas." }
     ],
     "beneficios": [
-      { "titulo": "Sales sabiendo exactamente qué te llevas", "texto": "Revisamos juntos los diseños y las plantillas, en video, antes de que decidas." },
+      { "titulo": "Sales sabiendo exactamente qué te llevas", "texto": "Ves en vivo, en la clase, los diseños y las plantillas antes de decidir." },
       { "titulo": "Compruebas la calidad con tus propios ojos", "texto": "Te enseño a abrir los archivos, instalar los programas y usar las herramientas." },
       { "titulo": "Te vas con algo en la mano, no con dudas", "texto": "Te llevas un mini paquete de diseños y herramientas gratis, decidas lo que decidas." }
     ],
@@ -50,10 +49,11 @@
       "No emprendes ni vendes nada por internet"
     ],
     "preguntas": [
-      { "p": "¿Puedo pensarlo y contactarte después?", "r": "Puedes, pero los cupos son pocos y el regalo es por tiempo limitado. Mejor aparta tu cita ahora, sin costo, y decides con toda la información." },
-      { "p": "¿Y si no tengo dinero para el SUPERPACK?", "r": "En la cita te cuento tus opciones: meses sin tarjeta, mensualidades o pago en OXXO." },
+      { "p": "¿Puedo pensarlo y contactarte después?", "r": "Puedes, pero los lugares son pocos y el regalo es por tiempo limitado. Mejor aparta tu lugar ahora, sin costo, y decides con toda la información." },
+      { "p": "¿Y si no tengo dinero para el SUPERPACK?", "r": "En la clase te cuento tus opciones: meses sin tarjeta, mensualidades o pago en OXXO." },
+      { "p": "¿Es una llamada solo para mí o hay más gente?", "r": "Es una clase en vivo con otros prospectos, no una llamada privada. Si prefieres algo 1 a 1, dime por WhatsApp y lo vemos." },
       { "p": "¿Es por videollamada o presencial?", "r": "Por videollamada, en Google Meet. Te mando la liga al confirmarte." },
-      { "p": "¿La cita cuesta algo?", "r": "No. Es sin costo y dura 30 minutos." }
+      { "p": "¿La clase cuesta algo?", "r": "No. Es sin costo y dura 70 minutos." }
     ],
     "prueba": {
       "activa": false,
@@ -64,10 +64,11 @@
     "zonaHoraria": "America/Monterrey",
     "dias": [1, 2, 3, 4, 5, 6],
     "horaInicio": "14:20",
-    "horaFin": "15:10",
-    "duracionMinutos": 30,
+    "horaFin": "15:30",
+    "duracionMinutos": 70,
     "anticipacionHoras": 12,
-    "diasAdelante": 14
+    "diasAdelante": 14,
+    "cupoPorHorario": 10
   },
   "formulario": {
     "campos": [
@@ -79,18 +80,18 @@
     ]
   },
   "gracias": {
-    "titulo": "Listo, tu Cita In Focus está apartada",
-    "mensaje": "Te espero puntual por Google Meet. Manda el mensaje de WhatsApp para confirmar tu lugar y guarda la cita en tu calendario.",
+    "titulo": "Listo, tu lugar en la Clase In Focus está apartado",
+    "mensaje": "Te espero puntual por Google Meet. Manda el mensaje de WhatsApp para confirmar tu lugar y guarda la clase en tu calendario.",
     "pasos": [
       "Manda el mensaje de WhatsApp (es un toque, ya va escrito)",
-      "Agrega la cita a tu calendario",
+      "Agrega la clase a tu calendario",
       "Ten a la mano tus dudas sobre el SUPERPACK"
     ]
   },
   "crm": {
     "pin": "1598",
     "etapas": [
-      { "id": "conversacion", "nombre": "Conversación 1 a 1" },
+      { "id": "conversacion", "nombre": "Vino a la clase" },
       { "id": "beneficios", "nombre": "Ventajas y beneficios" },
       { "id": "pagina", "nombre": "Entra a la página web" },
       { "id": "compra", "nombre": "Compra" },

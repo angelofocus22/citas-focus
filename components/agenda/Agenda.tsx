@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 
 import Boton from "@/components/ui/Boton";
 import { guardarCita, horariosOcupados, nuevoId } from "@/lib/almacen";
-import { diasDisponibles, textoCorto, textoHora } from "@/lib/fechas";
+import { diasDisponibles, hayLugar, textoCorto, textoHora } from "@/lib/fechas";
 import { config } from "@/lib/negocio";
 import type { Campo, Cita } from "@/lib/tipos";
 import { avisarWebhook } from "@/lib/webhook";
@@ -152,15 +152,15 @@ export function Agenda() {
       return;
     }
 
-    // Alguien pudo apartar ese horario mientras la persona llenaba sus datos.
-    if (horariosOcupados().includes(inicio)) {
+    // El cupo pudo llenarse mientras la persona llenaba sus datos.
+    if (!hayLugar(inicio, horariosOcupados())) {
       const frescos = diasDisponibles(horariosOcupados());
       const sigueElDia = frescos.some((dia) => dia.clave === claveDia);
       setDias(frescos);
       setInicio(null);
       if (!sigueElDia) setClaveDia(null);
       setPaso(sigueElDia ? 2 : 1);
-      setAviso("Ese horario se acaba de ocupar. Escoge otro, por favor.");
+      setAviso("Ese horario se acaba de llenar. Escoge otro, por favor.");
       return;
     }
 

@@ -46,6 +46,8 @@ export type Config = {
     duracionMinutos: number;
     anticipacionHoras: number;
     diasAdelante: number;
+    /** Cuántas personas caben en el mismo horario. 1 = cita individual, más de 1 = clase grupal. */
+    cupoPorHorario: number;
   };
   formulario: { campos: Campo[] };
   gracias: { titulo: string; mensaje: string; pasos: string[] };

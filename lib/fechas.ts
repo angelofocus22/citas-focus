@@ -45,13 +45,27 @@ function minutos(hhmm: string): number {
   return h * 60 + m;
 }
 
+/** Cuántos lugares ya están tomados en cada horario. Un mismo inicio puede repetirse
+ *  varias veces en `ocupados` cuando el cupo por horario es mayor a 1 (clase grupal). */
+function conteoPorHorario(ocupados: string[]): Map<string, number> {
+  const conteo = new Map<string, number>();
+  ocupados.forEach((inicio) => conteo.set(inicio, (conteo.get(inicio) ?? 0) + 1));
+  return conteo;
+}
+
+/** Si todavía cabe una persona más en ese horario, según el cupo configurado. */
+export function hayLugar(inicio: string, ocupados: string[]): boolean {
+  const ocupadosEnHorario = conteoPorHorario(ocupados).get(inicio) ?? 0;
+  return ocupadosEnHorario < config.agenda.cupoPorHorario;
+}
+
 /** Días con horarios disponibles, a partir de hoy. */
 export function diasDisponibles(ocupados: string[]): { clave: string; fecha: Date; horarios: string[] }[] {
   const { agenda } = config;
   const ahora = new Date();
   const minimo = new Date(ahora.getTime() + agenda.anticipacionHoras * 60 * 60 * 1000);
   const resultado: { clave: string; fecha: Date; horarios: string[] }[] = [];
-  const tomados = new Set(ocupados);
+  const conteo = conteoPorHorario(ocupados);
 
   for (let i = 0; i < agenda.diasAdelante; i += 1) {
     const dia = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate() + i);
@@ -63,7 +77,7 @@ export function diasDisponibles(ocupados: string[]): { clave: string; fecha: Dat
       const h = String(Math.floor(t / 60)).padStart(2, "0");
       const m = String(t % 60).padStart(2, "0");
       const inicio = `${aClave(dia)}T${h}:${m}`;
-      if (tomados.has(inicio)) continue;
+      if ((conteo.get(inicio) ?? 0) >= agenda.cupoPorHorario) continue;
       if (desdeInicio(inicio) < minimo) continue;
       horarios.push(inicio);
     }
